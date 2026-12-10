@@ -1,0 +1,13 @@
+# أسرار ومجلدات تشغيل: مش بتترفع على أي ريبو
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+work/
+logs/
+run/
+*.tar.gz
+*.zip

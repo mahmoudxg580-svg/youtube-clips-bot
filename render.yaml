@@ -1,0 +1,27 @@
+# Render Blueprint — نشر بضغطة واحدة على الخطة المجانية
+# التوكن مش هنا: بيتكتب في Render Dashboard > Environment (Secret).
+services:
+  - type: web
+    name: youtube-clips-bot
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: off
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        value: "8532272549"
+      - key: WORK_DIR
+        value: /app/work
+      - key: MIN_CLIP
+        value: "25"
+      - key: MAX_CLIP
+        value: "60"
+      - key: MAX_CLIPS
+        value: "2"
+      # المعالج المجاني على Render بطيء: سقف الشغل لازم يبقى أكبر من ١٢ دقيقة
+      - key: JOB_TIMEOUT_MIN
+        value: "45"
